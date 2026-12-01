@@ -1490,7 +1490,7 @@ textarea{resize:vertical;min-height:120px}
       pos: [0, 0]
     },
     {
-      id: "cs-001", ref: "CS-001", real: true, estado: "En venta", tipo: "castillo",
+      id: "cs-001", ref: "CS-001", real: true, estado: "En venta", tipo: "castillo", dossierTodas: true,
       lugar: "Francia", chip: "Francia", zona: "Charente-Maritime", barrio: "francia",
       titulo: "Château de la Morinerie",
       precio: 1590000, m2: 600, dorm: 11, banos: 7, subtipo: "Castillo del siglo XVII",
@@ -2270,10 +2270,10 @@ textarea{resize:vertical;min-height:120px}
     const fx = s => lang === "fr" ? String(s).replace(/(\d)\.(?=\d{3})/g, "$1 ") : String(s);
     const doc = new MiniPDF();
     const W = 210, H = 297, M = 18, CW = W - 2 * M, INK = [20, 19, 16], GREY = [110, 106, 98], RULE = [200, 196, 188];
-    /* Fotos: hasta 13 de la galería y, siempre, los planos (pie con "plano"/"plan"), que van al final en página propia. */
+    /* Fotos: hasta 13 de la galería (todas si la ficha tiene dossierTodas: true) y, siempre, los planos (pie con "plano"/"plan"), que van al final en página propia. */
     const caps0 = v.fotoCaps || {}, all = v.fotos || [];
     const isPlan = i => /\bplan(o|s)?\b/i.test(caps0[i] || "");
-    const sel = all.map((f, i) => i).filter(i => !isPlan(i)).slice(0, 13), planes = all.map((f, i) => i).filter(isPlan);
+    const sel = all.map((f, i) => i).filter(i => !isPlan(i)).slice(0, v.dossierTodas ? all.length : 13), planes = all.map((f, i) => i).filter(isPlan);
     const order = sel.concat(planes);
     const [logoW, logoN, ...imgs] = await Promise.all([imgData("fotos/logo-blanco.png", 1000, "#141310"), imgData("fotos/logo-negro.png", 1000, "#ffffff"), ...order.map(i => (isPlan(i) ? imgData(all[i], 2400, "#fff", true) : imgData(all[i], 1500)))]);
     const caps = {}; order.forEach((oi, k) => { if (caps0[oi]) caps[k] = caps0[oi]; });

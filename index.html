@@ -1739,10 +1739,10 @@ textarea{resize:vertical;min-height:120px}
     {
       ref: "OM-03", area: "centro", estado: "Venta privada",
       zona: "Madrid · junto a la Plaza de Oriente",
-      titulo: "Piso señorial segregable con 11 balcones",
+      titulo: "Piso segregable con 11 balcones",
       rasgos: ["329 m², segregable", "5 dormitorios, con posibilidad de hacer más", "4 baños", "11 balcones a la calle"],
-      desc: "Un piso señorial de 329 m² junto a la Plaza de Oriente, a unos pasos del Palacio Real y del Teatro Real. Once balcones a la calle, cinco dormitorios, con posibilidad de hacer más, y cuatro baños. Es segregable, así que puede dividirse en dos viviendas independientes. Su propietario prefiere venderlo con discreción: solo lo conocen los clientes de Tres Pasos.",
-      precio: "2.980.000 €"
+      desc: "Un piso de 329 m² junto a la Plaza de Oriente, a unos pasos del Palacio Real y del Teatro Real. Once balcones a la calle, cinco dormitorios, con posibilidad de hacer más, y cuatro baños. Es segregable, así que puede dividirse en dos viviendas independientes. Su propietario prefiere venderlo con discreción: solo lo conocen los clientes de Tres Pasos.",
+      precio: "A consultar"
     }
   ];
   const omCardHTML = o => `<article class="om-card">
@@ -1750,7 +1750,7 @@ textarea{resize:vertical;min-height:120px}
       <p class="eyebrow">${esc(o.zona)}</p>
       <h4><button type="button" class="om-open" data-om-open="${esc(o.ref)}">${esc(o.titulo)}</button></h4>
       <ul>${o.rasgos.map(r => `<li class="${icoFor(r) ? "has-ico" : ""}">${icon(icoFor(r))}${esc(r)}</li>`).join("")}</ul>
-      <p class="om-price"><small>Precio orientativo</small>${esc(o.precio)}</p>
+      <p class="om-price"><small>${/consultar/i.test(o.precio) ? "Precio" : "Precio orientativo"}</small>${esc(o.precio)}</p>
       <div class="om-acts">
         <a class="btn inv" href="#contacto" data-om="${esc(o.ref)}">Pedir detalles a Sandra</a>
         <button type="button" class="om-more" data-om-open="${esc(o.ref)}">Ver ficha</button>
@@ -1768,7 +1768,7 @@ textarea{resize:vertical;min-height:120px}
         <p>Por discreción hacia su propietario, la dirección, la distribución y el estado de la vivienda se comparten solo después de una primera conversación conmigo. Las visitas se hacen con cita y en persona.</p>
       </div>
       <div class="omd-foot">
-        <p class="omd-price"><small>Precio orientativo</small><b>${esc(o.precio)}</b></p>
+        <p class="omd-price"><small>${/consultar/i.test(o.precio) ? "Precio" : "Precio orientativo"}</small><b>${esc(o.precio)}</b></p>
         <a class="btn" href="#contacto" data-om="${esc(o.ref)}">Pedir detalles a Sandra</a>
       </div>
     </article>`;

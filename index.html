@@ -1729,20 +1729,20 @@ textarea{resize:vertical;min-height:120px}
      area: centro | madrid | fuera (las mismas zonas del filtro de la colección). */
   const OFFMARKET = [
     {
-      ref: "OM-01", area: "centro", estado: "Antes de salir al mercado",
-      zona: "Madrid · junto a la Plaza Mayor",
-      titulo: "Piso de tres dormitorios en suite",
-      rasgos: ["170 m²", "3 dormitorios, cada uno con su baño", "4 balcones, muy luminoso", "Reforma integral en curso"],
-      desc: "Un piso de 170 m² a unos pasos de la Plaza Mayor, en plena reforma integral. Tres dormitorios, cada uno con su baño en suite, y cuatro balcones que llenan de luz la casa. Saldrá al mercado cuando termine la obra; hasta entonces, solo lo conocen los clientes de Tres Pasos.",
-      precio: "Entre 1,5 y 1,7 M€"
-    },
-    {
       ref: "OM-02", area: "centro", estado: "Antes de salir al mercado",
       zona: "Madrid · junto a la Plaza Mayor",
       titulo: "Piso de dos dormitorios con plaza de garaje",
       rasgos: ["111 m²", "2 dormitorios, cada uno con su baño", "3 balcones", "Plaza de garaje", "Reforma integral en curso"],
       desc: "Un piso de 111 m² junto a la Plaza Mayor, con algo muy escaso en el centro histórico: plaza de garaje. Dos dormitorios con baño en suite y tres balcones a la calle, en plena reforma integral. Antes de que salga al mercado, solo lo conocen los clientes de Tres Pasos.",
       precio: "Entre 0,9 y 1 M€"
+    },
+    {
+      ref: "OM-03", area: "centro", estado: "Venta privada",
+      zona: "Madrid · junto a la Plaza de Oriente",
+      titulo: "Piso señorial segregable con 11 balcones",
+      rasgos: ["329 m², segregable", "5 dormitorios, con posibilidad de hacer más", "4 baños", "11 balcones a la calle"],
+      desc: "Un piso señorial de 329 m² junto a la Plaza de Oriente, a unos pasos del Palacio Real y del Teatro Real. Once balcones a la calle, cinco dormitorios, con posibilidad de hacer más, y cuatro baños. Es segregable, así que puede dividirse en dos viviendas independientes. Su propietario prefiere venderlo con discreción: solo lo conocen los clientes de Tres Pasos.",
+      precio: "2.980.000 €"
     }
   ];
   const omCardHTML = o => `<article class="om-card">
@@ -1765,7 +1765,7 @@ textarea{resize:vertical;min-height:120px}
       ${o.desc ? `<p class="omd-lead">${esc(o.desc)}</p>` : ""}
       <div class="omd-private">
         <h3>En privado</h3>
-        <p>Por discreción hacia su propietario, la dirección, la distribución y el estado de la reforma se comparten solo después de una primera conversación conmigo. Las visitas se hacen con cita y en persona.</p>
+        <p>Por discreción hacia su propietario, la dirección, la distribución y el estado de la vivienda se comparten solo después de una primera conversación conmigo. Las visitas se hacen con cita y en persona.</p>
       </div>
       <div class="omd-foot">
         <p class="omd-price"><small>Precio orientativo</small><b>${esc(o.precio)}</b></p>
